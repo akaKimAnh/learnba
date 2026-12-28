@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b30">
+  <title>Kế hoạch học BA & Tiếng Anh</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="calendar.js" defer></script>
+  <script src="ba-lessons.js" defer></script>
+  <script src="ba-detail.js" defer></script>
+  <script src="ba-practice.js" defer></script>
+  <script src="english-lessons.js" defer></script>
+  <script src="english-detail.js" defer></script>
+  <script src="english-practice.js" defer></script>
+  <script src="lesson-references.js" defer></script>
+  <script src="lesson-examples.js" defer></script>
+  <script src="lesson-content.js" defer></script>
+  <script src="lesson-work.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#tong-quan"><span class="brand-mark" aria-hidden="true">✦</span> Lộ trình học tập</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#lich-hoc">Lịch học</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+      <a class="source" id="sheet-link" target="_blank" rel="noopener">Google Sheets ↗</a>
+    </div>
+  </header>
+  <main class="wrap" id="main"></main>
+  <template id="lesson-3">
+    <div class="lesson-grid">
+      <section class="card lesson-section">
+        <h2>Business Analyst làm gì?</h2>
+        <p>Business Analyst (BA, chuyên viên phân tích nghiệp vụ) tìm hiểu một quy trình đang gây khó khăn cho ai, vì sao họ gặp khó khăn và thay đổi nào có thể giúp. BA thường phỏng vấn người dùng, xem cách họ làm việc, rồi ghi lại các quy tắc và tình huống cần xử lý.</p>
+        <p>Khi shop đề nghị “Thêm nút hủy đơn”, BA hỏi <strong>khách cần làm gì</strong> và <strong>kho cần biết gì</strong>. Khách cần dừng đơn đặt nhầm khi còn kịp. Kho cần biết đơn nào đã hủy để dừng đóng gói. Từ hai nhu cầu này, nhóm mới xác định chức năng và thông báo cần có.</p>
+        <table>
+          <thead><tr><th scope="col">Vai trò</th><th scope="col">Việc làm trong ví dụ hủy đơn</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BA</th><td>Làm rõ quy tắc hủy đơn và ghi các tình huống cần xử lý.</td></tr>
+            <tr><th scope="row">PO</th><td>Product Owner quyết định mức ưu tiên của tính năng so với các việc khác.</td></tr>
+            <tr><th scope="row">Dev</th><td>Nhóm phát triển triển khai chức năng, cập nhật trạng thái và thông báo cho kho.</td></tr>
+            <tr><th scope="row">QA</th><td>Nhóm kiểm thử dùng đơn mẫu để xác minh trường hợp được hủy và trường hợp bị từ chối.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="card lesson-section">
+        <h2>Bài tập mẫu có hướng dẫn · Hủy đơn đặt nhầm</h2>
+        <p><strong>Tình huống.</strong> Khách đặt nhầm đơn #105 và nhắn xin hủy lúc 10:40, khi đơn còn “Chờ xác nhận”. Kho bàn giao đơn lúc 10:55. Đến 11:05, đội hỗ trợ mới chuyển yêu cầu hủy cho kho. Shop muốn khách có thể tự hủy đơn khi còn kịp.</p>
+        <p><strong>Việc cần làm.</strong> Từ tình huống trên, viết một câu mô tả vấn đề, hai câu hỏi làm rõ và một yêu cầu để nhóm có thể kiểm thử.</p>
+        <h3>Lời giải từng bước</h3>
+        <ol class="sample-method">
+          <li>
+            <strong>Đọc dữ kiện và tìm chỗ vướng.</strong>
+            <p>Bắt đầu bằng ba mốc giờ. Khách nhắn trước giờ bàn giao 15 phút nhưng kho nhận yêu cầu sau giờ bàn giao 10 phút. Mô tả vấn đề bằng một câu như “Khách đã yêu cầu hủy trước khi đơn được bàn giao, nhưng yêu cầu qua đội hỗ trợ đến kho quá muộn nên đơn vẫn được gửi.”</p>
+          </li>
+          <li>
+            <strong>Hỏi đúng người để chốt quy tắc.</strong>
+            <p>Hỏi kho “Sau trạng thái nào thì kho không thể dừng đơn?” Hỏi chủ shop “Khách có được tự hủy đơn đã thanh toán hay phải liên hệ hỗ trợ?” Giả sử shop chốt phạm vi đợt đầu là đơn chưa thanh toán, còn ở trạng thái “Chờ xác nhận”.</p>
+          </li>
+          <li>
+            <strong>Viết yêu cầu theo người dùng, điều kiện và kết quả.</strong>
+            <p>“Khi khách đã đăng nhập xác nhận hủy đơn của mình đang ‘Chờ xác nhận’ và chưa thanh toán, hệ thống chuyển đơn sang ‘Đã hủy’, ghi thời điểm và báo kho dừng xử lý.” Câu này cho Dev biết hành vi cần làm và cho QA biết kết quả cần kiểm tra.</p>
+          </li>
+          <li>
+            <strong>Kiểm tra một ca được phép và một ca bị từ chối.</strong>
+            <p>Với đơn #105 ở trạng thái “Chờ xác nhận” và chưa thanh toán, kiểm tra đơn đổi thành “Đã hủy” và kho nhận thông báo. Với một đơn “Đang giao”, kiểm tra hệ thống giữ nguyên trạng thái và báo lý do không thể hủy.</p>
+          </li>
+        </ol>
+        <p class="sample-transfer">Khi sang khung bài tập về theo dõi đơn, hãy bắt đầu bằng dữ kiện trong đề. Sau đó viết vấn đề, hỏi điều chưa rõ và mô tả kết quả có thể kiểm tra.</p>
+      </section>
+    </div>
+  </template>
+  <template id="sample-exercise-answer">
+    <h4>Mô tả vấn đề</h4>
+    <p>Khách không tự xem được đơn đang ở đâu nên phải hỏi đội hỗ trợ. Các câu hỏi lặp lại làm tăng khối lượng công việc của đội hỗ trợ.</p>
+    <h4>Hai câu hỏi làm rõ</h4>
+    <ol>
+      <li>Khách cần thấy những trạng thái giao hàng nào để biết đơn đang ở đâu?</li>
+      <li>Nếu đối tác giao hàng chưa gửi dữ liệu, shop muốn hiển thị gì cho khách?</li>
+    </ol>
+    <h4>Yêu cầu có thể kiểm tra</h4>
+    <p>Khi khách đã đăng nhập mở chi tiết đơn của mình và hệ thống đã nhận dữ liệu giao hàng, trang hiển thị trạng thái gần nhất và thời điểm cập nhật. Ví dụ, nếu lần cập nhật mới nhất là “Đang giao” lúc 09:30, trang phải hiển thị đúng trạng thái và thời điểm đó.</p>
+    <h4>Năm ý chính</h4>
+    <ol>
+      <li>BA tìm hiểu vấn đề và tác động trước khi đề xuất giải pháp.</li>
+      <li>BA thu thập nhu cầu từ khách hàng, hỗ trợ và các bên liên quan.</li>
+      <li>Câu hỏi làm rõ giúp xác nhận quy tắc, dữ liệu và ngoại lệ.</li>
+      <li>Một yêu cầu có thể kiểm tra cần nêu điều kiện và kết quả quan sát được.</li>
+      <li>BA làm rõ yêu cầu, PO ưu tiên, Dev triển khai và QA kiểm thử.</li>
+    </ol>
+    <h4>Ba thuật ngữ</h4>
+    <dl class="lesson-terms">
+      <dt>Stakeholder</dt><dd>Người hoặc nhóm có ảnh hưởng đến thay đổi hoặc chịu tác động từ thay đổi, như khách hàng và đội hỗ trợ.</dd>
+      <dt>Requirement</dt><dd>Điều người dùng hoặc doanh nghiệp cần hệ thống đáp ứng, như xem trạng thái đơn gần nhất.</dd>
+      <dt>Acceptance criteria</dt><dd>Điều kiện dùng để kiểm tra yêu cầu đã đạt, như hiển thị “Đang giao” và đúng giờ cập nhật khi có dữ liệu.</dd>
+    </dl>
+  </template>
+  <footer class="wrap footer">BA & Tiếng Anh <span>Tiến độ, bài làm và ghi chú được lưu trong trình duyệt này.</span></footer>
+</body>
+</html>
